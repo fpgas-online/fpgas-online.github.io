@@ -8,6 +8,7 @@ GitHub Pages.
 | Path | Purpose |
 |------|---------|
 | `site/` | The published content. `site/index.html` is the whole landing page (self-contained HTML + inline CSS, no build step). |
+| `check_links.py` | Checks that every file, page and `#id` the landing page links exists. `.github/workflows/check.yml` runs it on every pull request; locally: `uv run --no-project python check_links.py`. |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages on every push to `main` (and via manual dispatch). |
 
 ## Deployment
