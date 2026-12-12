@@ -108,7 +108,7 @@
     position: relative;
     display: block;
     margin: 0 auto;
-    max-width: 1000px;
+    max-width: 760px;
     line-height: 0;
   }
   .map img { width: 100%; display: block; }
@@ -217,7 +217,8 @@
     <div class="text">
       <p class="tagline"><strong>Anyone can remotely access and control real FPGA boards and Tiny Tapeout chips &mdash; for free!</strong></p>
       <p>Build your design locally with open source toolchains, upload a bitstream, and watch the LEDs
-         blink via a live camera feed. No account, no booking: pick a board and start.</p>
+         blink via a live camera feed. Or drive a Tiny Tapeout chip
+         that is already made. No account, no booking. Boards are shared: others may be using the same one as you.</p>
     </div>
     <div class="pic">
       <img src="img/intro.png" width="791" height="336" alt="YOU! — via the Internet and a Raspberry Pi — connected to an FPGA board">
@@ -251,15 +252,14 @@
 
   <section class="how" id="how-it-works">
     <h2>How It Works</h2>
-    <p>Each FPGA board is connected to a dedicated Raspberry&nbsp;Pi that provides:</p>
+    <p>Each board is connected to a dedicated Raspberry&nbsp;Pi. Its page gives you:</p>
     <ul class="bullets">
-      <li><strong>A terminal in your browser</strong> &mdash; a shell on the Pi, which programs the FPGA</li>
+      <li><strong>Controls in your browser</strong> &mdash; a terminal on the Pi, or for a Tiny Tapeout board the Tiny Tapeout Commander</li>
       <li><strong>Live camera feed</strong> &mdash; watch the LEDs on the board in real time</li>
       <li><strong>Reset button</strong> &mdash; power cycle the Pi (and the FPGA) to start fresh</li>
-      <li><strong>Upload</strong> &mdash; send your bitstream to the Pi from the board's page</li>
+      <li><strong>Upload</strong> &mdash; send your bitstream to an FPGA board's Pi</li>
     </ul>
-    <p>The Pis boot from a read-only network file server, so whatever you do (including breaking things)
-       gets reset on the next power cycle.</p>
+    <p>The Pis start from a network file server, so whatever you change on a Pi is gone after its next start.</p>
     <ul class="tiles" aria-label="Still pictures from the board cameras">
       <li><a href="https://welland.fpgas.online/"><img src="img/cam-acorn-sycamore.jpg" width="590" height="498" alt="Camera picture of an Acorn card on a Raspberry Pi, its row of green LEDs lit beside its name label"><span class="name">Acorn CLE&#8209;215+</span></a></li>
       <li><a href="https://tinytapeout.fpgas.online/"><img src="img/cam-tt-fpga.jpg" width="590" height="498" alt="Camera picture of a purple Tiny Tapeout FPGA demo board, its seven-segment display lit green"><span class="name">Tiny Tapeout FPGA board</span></a></li>
@@ -270,9 +270,11 @@
 
   <section class="start" id="getting-started">
     <h2>Getting Started</h2>
+    <p>On a <strong>Tiny Tapeout chip</strong> there is nothing to build or upload: <a href="https://docs.fpgas.online/en/latest/user/boards/tt-asic/select-design.html"><strong>pick a design on the chip</strong></a> and drive it.</p>
+    <p>On an <strong>FPGA board</strong> you run your own design:</p>
     <ol class="steps">
-      <li>Pick a site (<a href="https://welland.fpgas.online/">Adelaide</a>, <a href="https://tinytapeout.fpgas.online/">Adelaide&rsquo;s Tiny Tapeout boards</a> or <a href="https://ps1.fpgas.online/">Chicago</a>) and open a board's page</li>
-      <li>Build a bitstream for that board on your own computer, with the toolchain in the table below</li>
+      <li>Pick a board from the table below, on a site's list (<a href="https://welland.fpgas.online/">Adelaide</a>, <a href="https://tinytapeout.fpgas.online/">Adelaide&rsquo;s Tiny Tapeout boards</a> or <a href="https://ps1.fpgas.online/">Chicago</a>) and open its page</li>
+      <li>Build a bitstream for that board on your own computer, with the toolchain in the table</li>
       <li>Upload it on the board's page and load it into the FPGA: <a href="https://docs.fpgas.online/en/latest/user/boards/index.html"><strong>how to use each board</strong></a></li>
       <li>Watch your design run on the board's camera</li>
     </ol>
@@ -285,10 +287,10 @@
         <thead><tr><th>Board</th><th>Use one in</th><th>FPGA</th><th>Open source toolchain</th></tr></thead>
         <tbody>
           <tr><td><a href="https://docs.fpgas.online/en/latest/user/boards/acorn/about.html">SQRL Acorn CLE&#8209;215+</a></td><td><a href="https://welland.fpgas.online/">Adelaide</a></td><td>AMD Artix&#8209;7</td><td><a href="https://github.com/openXC7">openXC7</a></td></tr>
-          <tr><td><a href="https://docs.fpgas.online/en/latest/user/boards/tt-fpga/about.html">Tiny Tapeout FPGA demo board</a></td><td><a href="https://tinytapeout.fpgas.online/">Adelaide (Tiny Tapeout site)</a></td><td>Lattice iCE40UP5K</td><td>Yosys + nextpnr-ice40</td></tr>
+          <tr><td><a href="https://docs.fpgas.online/en/latest/user/boards/tt-fpga/about.html">Tiny Tapeout FPGA demo board</a></td><td><a href="https://tinytapeout.fpgas.online/">Adelaide (Tiny Tapeout site, with ready-made designs)</a> or <a href="https://welland.fpgas.online/">Adelaide (terminal)</a></td><td>Lattice iCE40UP5K</td><td>Yosys + nextpnr-ice40</td></tr>
           <tr><td><a href="https://docs.fpgas.online/en/latest/user/boards/tt-asic/about.html">Tiny Tapeout chips</a></td><td><a href="https://tinytapeout.fpgas.online/">Adelaide (Tiny Tapeout site)</a></td><td>none: a manufactured chip</td><td>none: pick a design already on the chip</td></tr>
-          <tr><td><a href="https://docs.fpgas.online/en/latest/user/boards/fomu-evt/about.html">Fomu EVT</a></td><td><a href="https://welland.fpgas.online/">Adelaide</a></td><td>Lattice iCE40UP5K</td><td>Yosys + nextpnr-ice40</td></tr>
-          <tr><td><a href="https://digilent.com/reference/programmable-logic/arty-a7/start">Digilent Arty A7</a></td><td><a href="https://ps1.fpgas.online/">Chicago</a></td><td>AMD Artix&#8209;7</td><td><a href="https://github.com/openXC7">openXC7</a></td></tr>
+          <tr><td><a href="https://docs.fpgas.online/en/latest/user/boards/fomu-evt/about.html">Fomu EVT</a></td><td><a href="https://welland.fpgas.online/">Adelaide</a>, to look at: <a href="https://docs.fpgas.online/en/latest/user/boards/fomu-evt/about.html">you cannot load a design yet</a></td><td>Lattice iCE40UP5K</td><td>Yosys + nextpnr-ice40</td></tr>
+          <tr><td><a href="https://docs.fpgas.online/en/latest/boards/arty-a7/index.html">Digilent Arty A7</a></td><td><a href="https://ps1.fpgas.online/">Chicago</a></td><td>AMD Artix&#8209;7</td><td><a href="https://github.com/openXC7">openXC7</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -299,7 +301,7 @@
   <section class="behind" id="documentation">
     <h2>Documentation</h2>
     <ul class="bullets">
-      <li><a href="https://docs.fpgas.online/en/latest/user/index.html"><strong>Using a board</strong></a> &mdash; each board's page, how to load your design, the camera and the reset</li>
+      <li><a href="https://docs.fpgas.online/en/latest/user/boards/index.html"><strong>Using a board</strong></a> &mdash; each board's page, how to load your design, the camera and the reset</li>
       <li><a href="https://docs.fpgas.online/en/latest/boards/index.html"><strong>The boards</strong></a> &mdash; what each board is and how it is wired to its Raspberry Pi</li>
       <li><a href="https://docs.fpgas.online/en/latest/admin/how-it-works.html"><strong>How it works</strong></a> &mdash; what stands between your browser and a board</li>
       <li><a href="https://docs.fpgas.online/en/latest/admin/set-up.html"><strong>Setting up a site</strong></a> &mdash; the network, the gateway and the Raspberry Pis</li>

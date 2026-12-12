@@ -23,6 +23,8 @@ class Page(html.parser.HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "link" and attrs.get("rel") == "preconnect":  # a host to connect to, not a page
             return
+        if tag == "meta" and attrs.get("property") == "og:image":
+            self.links.append(attrs.get("content") or "")
         self.links += [attrs[name] or "" for name in ("href", "src") if name in attrs]
 
 
